@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<!--
+  schedule.html - Class Schedule Page
+  Dhuha Alghamdi Personal Website
+  CPIT405 - Internet Applications
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhuha Alghamdi — Class Schedule</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Left sidebar - project requirement -->
+  <aside class="sidebar">
+    <!-- Profile image - rounded - bonus requirement -->
+    <img src="image/profile.png" alt="Dhuha Alghamdi" class="profile-pic">
+    <div class="sidebar-name">Dhuha Alghamdi</div>
+    <div class="sidebar-role">IT Student · KAU</div>
+    <div class="sidebar-divider"></div>
+    <span class="sidebar-label">Contact</span>
+    <div class="sidebar-links">
+      <!-- mailto: URI scheme - project requirement -->
+      <a href="mailto:Dalghamdi0129@stu.kau.edu.sa"><i class="fa-solid fa-envelope"></i>Dalghamdi0129@stu.kau.edu.sa</a>
+      <!-- tel: URI scheme - project requirement -->
+      <a href="tel:+966554098343"><i class="fa-solid fa-phone"></i>+966 55 409 8343</a>
+    </div>
+    <div class="sidebar-divider"></div>
+    <!-- Social icons - new window - hover effects - project requirements -->
+    <div class="social-icons">
+      <a href="https://x.com/gglop9?s=21&t=EAgGsXq8_sWAfRVWY7o1SA" target="_blank" rel="noopener noreferrer" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://www.linkedin.com/in/dhuha-alghamdi" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+  </aside>
+
+  <!-- Sticky header - project requirement -->
+  <header>
+    <nav>
+      <a href="index.html">CV</a>
+      <a href="schedule.html" class="active">Class Schedule</a>
+      <a href="myworks.html">My Works</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Current Schedule -->
+    <section>
+      <h2 class="section-title">Class Schedule</h2>
+      <p class="section-sub">Spring 2025 — 6 Courses</p>
+      <div class="section-bar"></div>
+
+      <div class="table-wrap">
+        <!-- rowspan and colspan used - project requirement -->
+        <table>
+          <thead>
+            <tr>
+              <th>Day</th><th>Time</th><th>Course</th><th>Section</th><th>Instructor</th>
+            </tr>
+          </thead>
+          <tbody>
+            <!-- CPIT345: rowspan="2" on Day AND Time - both merged -->
+            <tr>
+              <td rowspan="2">Sun &amp; Tue &amp; Thu</td>
+              <td rowspan="2">8:00 – 8:50 AM</td>
+              <td><span class="course-code">CPIT345</span> <span class="course-name">Database Management</span></td>
+              <td>AAR</td><td>د. هبه البطاطي</td>
+            </tr>
+            <tr>
+              <td><span class="course-code">CPIT345</span> <span class="course-name">Lab</span></td>
+              <td>AAR</td><td>د. بيان بديع</td>
+            </tr>
+            <tr>
+              <td>Sun &amp; Tue &amp; Thu</td><td>10:00 – 10:50 AM</td>
+              <td><span class="course-code">CPIT405</span> <span class="course-name">Internet Applications</span></td>
+              <td>AAR</td><td>د. رانيا الحازمي</td>
+            </tr>
+            <tr>
+              <td>Sun &amp; Tue &amp; Thu</td><td>11:00 – 11:50 AM</td>
+              <td><span class="course-code">CPIT456</span> <span class="course-name">Software Engineering</span></td>
+              <td>EAR</td><td>د. هدى بانقيطة</td>
+            </tr>
+            <tr>
+              <td>Mon &amp; Wed</td><td>11:00 AM – 12:15 PM</td>
+              <td><span class="course-code">CPIT470</span> <span class="course-name">Network Management</span></td>
+              <td>GAR</td><td>د. ليندا محسن</td>
+            </tr>
+            <tr>
+              <td>Wednesday</td><td>8:00 – 9:40 AM</td>
+              <td><span class="course-code">CPIT435</span> <span class="course-name">Technical Requirements</span></td>
+              <td>GAR</td><td>د. وفاء</td>
+            </tr>
+            <tr>
+              <td>Sun &amp; Tue</td><td>1:00 – 2:00 PM</td>
+              <td><span class="course-code">CPIT498</span> <span class="course-name">Graduation Project</span></td>
+              <td>EAR</td><td>د. سهير الشهري</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Courses I Took -->
+    <section>
+      <h2 class="section-title">Courses I Took</h2>
+      <p class="section-sub">Previously Completed</p>
+      <div class="section-bar"></div>
+      <div class="table-wrap">
+        <!-- at least 4 courses - project requirement -->
+        <table>
+          <thead>
+            <tr>
+              <!-- colspan="2" - project requirement -->
+              <th colspan="2" style="text-align:center;">Completed Courses</th>
+            </tr>
+            <tr><th>Course</th><th>Name</th></tr>
+          </thead>
+          <tbody>
+            <tr><td class="course-code">CPIT305</td><td>Advanced Programming</td></tr>
+            <tr><td class="course-code">CPIT251</td><td>Software Engineering 1</td></tr>
+            <tr><td class="course-code">CPIT252</td><td>Design Patterns</td></tr>
+            <tr><td class="course-code">CPIT240</td><td>Database Structures</td></tr>
+            <tr><td class="course-code">CPIT455</td><td>Software Engineering 2</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer - always at bottom - project requirement -->
+  <footer>
+    © 2026 Dhuha Alghamdi &nbsp;·&nbsp; CPIT405 Internet Applications &nbsp;·&nbsp; Assignment Phase1 &nbsp;·&nbsp; King Abdulaziz University
+  </footer>
+
+</div>
+</body>
+</html>

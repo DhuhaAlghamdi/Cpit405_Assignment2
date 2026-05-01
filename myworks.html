@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Works | Dhuha's Portfolio</title>
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    /* ── CSS Variables: same as Assignment 1 ── */
+    :root {
+      --bg:           #ffffff;
+      --bg-sidebar:   #fdf6f9;
+      --bg-card:      #fff0f5;
+      --pink:         #e8739a;
+      --pink-light:   #f5b8ce;
+      --pink-pale:    #fde8f0;
+      --pink-dark:    #c45580;
+      --text-main:    #2d2d2d;
+      --text-sec:     #666;
+      --text-muted:   #aaa;
+      --border:       #f0d0dc;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Inter', Arial, sans-serif;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* ── Body: same background as Assignment 1 ── */
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-size: 15px;
+      line-height: 1.7;
+      background-image:
+        radial-gradient(ellipse at 90% 10%, rgba(232,115,154,0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 10% 90%, rgba(245,184,206,0.08) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e8739a' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='60' cy='60' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* ── Page grid layout: same as Assignment 1 ── */
+    .page-wrapper {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      grid-template-rows: 60px 1fr auto;
+      grid-template-areas:
+        "sidebar header"
+        "sidebar main"
+        "sidebar footer";
+      min-height: 100vh;
+    }
+
+    /* ══ SIDEBAR ══ */
+    .sidebar {
+      grid-area: sidebar;
+      background: var(--bg-sidebar);
+      border-right: 1.5px solid var(--border);
+      padding: 2rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    .sidebar-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    .sidebar-role {
+      font-size: 11px;
+      color: var(--pink);
+      text-align: center;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-top: -0.7rem;
+    }
+
+    .sidebar-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .sidebar-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      align-self: flex-start;
+    }
+
+    .sidebar-nav {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .sidebar-nav a {
+      text-decoration: none;
+      font-size: 13px;
+      color: var(--text-sec);
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .sidebar-nav a:hover {
+      background: var(--pink-pale);
+      color: var(--pink-dark);
+    }
+    .sidebar-nav a.active {
+      background: var(--pink-pale);
+      color: var(--pink-dark);
+      font-weight: 500;
+    }
+
+    /* ══ STICKY HEADER ══ */
+    header {
+      grid-area: header;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 2.5rem;
+    }
+
+    nav { display: flex; gap: 0.35rem; }
+
+    nav a {
+      text-decoration: none;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-sec);
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      border: 1.5px solid transparent;
+      transition: all 0.22s;
+    }
+    nav a:hover, nav a.active {
+      color: var(--pink-dark);
+      background: var(--pink-pale);
+      border-color: var(--pink-light);
+    }
+
+    /* ══ MAIN ══ */
+    main {
+      grid-area: main;
+      padding: 3rem 3.5rem;
+    }
+
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.3rem;
+    }
+
+    .section-bar {
+      width: 40px;
+      height: 2.5px;
+      background: var(--pink);
+      border-radius: 2px;
+      margin-bottom: 0.6rem;
+    }
+
+    .section-sub {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+    }
+
+    /* ── Works grid: 2 columns ── */
+    .works-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      max-width: 700px;
+    }
+
+    /* ── Work card ── */
+    .work-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 14px;
+      padding: 1.6rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+      transition: border-color 0.25s, box-shadow 0.25s, transform 0.22s;
+    }
+    .work-card:hover {
+      border-color: var(--pink-light);
+      box-shadow: 0 6px 22px rgba(232,115,154,0.15);
+      transform: translateY(-3px);
+    }
+
+    /* Tag badge (JavaScript / JavaScript + API) */
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: var(--pink-pale);
+      border: 1.5px solid var(--pink-light);
+      color: var(--pink-dark);
+      font-size: 11px;
+      font-weight: 500;
+      padding: 0.2rem 0.75rem;
+      border-radius: 20px;
+      width: fit-content;
+      letter-spacing: 0.05em;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-sec);
+      line-height: 1.75;
+      flex: 1;
+    }
+
+    /* Open App button */
+    .open-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: var(--pink);
+      color: white;
+      text-decoration: none;
+      border-radius: 8px;
+      padding: 0.7rem 1.2rem;
+      font-family: var(--font-body);
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      transition: background 0.3s, transform 0.2s, box-shadow 0.3s;
+      margin-top: 0.4rem;
+    }
+    .open-btn:hover {
+      background: var(--pink-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(232,115,154,0.35);
+    }
+    .open-btn:active { transform: translateY(0); }
+
+    /* ══ FOOTER ══ */
+    footer {
+      grid-area: footer;
+      background: var(--bg-sidebar);
+      border-top: 1.5px solid var(--border);
+      padding: 1rem 3rem;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ══ RESPONSIVE ══ */
+    @media (max-width: 768px) {
+      .page-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-areas: "header" "sidebar" "main" "footer";
+      }
+      .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+      main { padding: 1.8rem 1.2rem; }
+      .works-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="page-wrapper">
+
+  <!-- ══ SIDEBAR ══ -->
+  <aside class="sidebar">
+    <img src="image/profile.png" alt="Dhuha Alghamdi" class="profile-pic">
+    <div class="sidebar-name">Dhuha Alghamdi</div>
+    <div class="sidebar-role">IT Student · KAU</div>
+    <div class="sidebar-divider"></div>
+    <span class="sidebar-label">Portfolio Links</span>
+    <nav class="sidebar-nav">
+      <a href="index.html">CV</a>
+      <a href="schedule.html">Class Schedule</a>
+      <a href="myworks.html" class="active">My Works</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <div class="sidebar-divider"></div>
+    <span class="sidebar-label">Contact</span>
+    <div class="sidebar-links">
+      <a href="mailto:Dalghamdi0129@stu.kau.edu.sa"><i class="fa-solid fa-envelope"></i>Dalghamdi0129@stu.kau.edu.sa</a>
+      <a href="tel:+966554098343"><i class="fa-solid fa-phone"></i>+966 55 409 8343</a>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="social-icons">
+      <a href="https://x.com/gglop9?s=21&t=EAgGsXq8_sWAfRVWY7o1SA" target="_blank" rel="noopener noreferrer" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://www.linkedin.com/in/dhuha-alghamdi" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+  </aside>
+
+  <!-- ══ HEADER ══ -->
+  <header>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="schedule.html">Schedule</a>
+      <a href="myworks.html" class="active">My Works</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <!-- ══ MAIN ══ -->
+  <main>
+    <h1 class="section-title">My Works</h1>
+    <div class="section-bar"></div>
+    <p class="section-sub">JavaScript applications built for CPIT 405 — Spring 2026</p>
+
+    <!-- Works grid -->
+    <div class="works-grid">
+
+      <!-- App 1: To-Do List -->
+      <div class="work-card">
+        <div class="card-tag">
+          <i class="fa-brands fa-js fa-xs"></i> JavaScript
+        </div>
+        <div class="card-title">To-Do List</div>
+        <div class="card-desc">
+          An interactive to-do list built with vanilla JavaScript.
+          Add tasks, mark them as done, and delete them.
+          Tasks are saved using <strong>localStorage</strong> so
+          they stay even after closing the browser.
+        </div>
+        <a href="app1.html" class="open-btn">
+          <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i>
+          Open App
+        </a>
+      </div>
+
+      <!-- App 2: Country Explorer -->
+      <div class="work-card">
+        <div class="card-tag">
+          <i class="fa-brands fa-js fa-xs"></i> JavaScript · API
+        </div>
+        <div class="card-title">Country Explorer</div>
+        <div class="card-desc">
+          Search and explore countries using the
+          <strong>REST Countries public API</strong>.
+          Displays the flag, capital, region, population,
+          and language for each result fetched live from the web.
+        </div>
+        <a href="app2.html" class="open-btn">
+          <i class="fa-solid fa-arrow-up-right-from-square fa-xs"></i>
+          Open App
+        </a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ══ FOOTER ══ -->
+  <footer>
+    © 2026 Dhuha Alghamdi &nbsp;·&nbsp; CPIT405 Internet Applications &nbsp;·&nbsp; Assignment Phase 2 &nbsp;·&nbsp; King Abdulaziz University
+  </footer>
+
+</div>
+
+</body>
+</html>

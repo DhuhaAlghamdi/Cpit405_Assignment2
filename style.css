@@ -1,0 +1,440 @@
+/* ── CSS Variables: light pink morning theme ── */
+    :root {
+      --bg:           #ffffff;
+      --bg-sidebar:   #fdf6f9;
+      --bg-card:      #fff0f5;
+      --pink:         #e8739a;
+      --pink-light:   #f5b8ce;
+      --pink-pale:    #fde8f0;
+      --pink-dark:    #c45580;
+      --text-main:    #2d2d2d;
+      --text-sec:     #666;
+      --text-muted:   #aaa;
+      --border:       #f0d0dc;
+      --font-display: 'Playfair Display', Georgia, serif;
+      --font-body:    'Inter', Arial, sans-serif;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    /* ── Body: background image not solid color - project requirement ── */
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg);
+      color: var(--text-main);
+      font-size: 15px;
+      line-height: 1.7;
+      background-image:
+        radial-gradient(ellipse at 90% 10%, rgba(232,115,154,0.07) 0%, transparent 50%),
+        radial-gradient(ellipse at 10% 90%, rgba(245,184,206,0.08) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e8739a' fill-opacity='0.03'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3Ccircle cx='0' cy='0' r='2'/%3E%3Ccircle cx='60' cy='60' r='2'/%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    /* ── Page grid layout - project requirement ── */
+    .page-wrapper {
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      grid-template-rows: 60px 1fr auto;
+      grid-template-areas:
+        "sidebar header"
+        "sidebar main"
+        "sidebar footer";
+      min-height: 100vh;
+    }
+
+    /* ══ SIDEBAR ══ */
+    .sidebar {
+      grid-area: sidebar;
+      background: var(--bg-sidebar);
+      border-right: 1.5px solid var(--border);
+      padding: 2rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.1rem;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow-y: auto;
+    }
+
+    /* Profile image - rounded - bonus requirement */
+    .profile-pic {
+      width: 115px;
+      height: 115px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--pink-light);
+      /* CSS animation on border - project requirement */
+      animation: pinkGlow 3s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    /* CSS @keyframes animation - project requirement */
+    @keyframes pinkGlow {
+      0%   { border-color: var(--pink-light); box-shadow: 0 0 12px rgba(232,115,154,0.25); }
+      50%  { border-color: var(--pink);       box-shadow: 0 0 22px rgba(232,115,154,0.45); }
+      100% { border-color: var(--pink-light); box-shadow: 0 0 12px rgba(232,115,154,0.25); }
+    }
+
+    .sidebar-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text-main);
+      text-align: center;
+    }
+
+    .sidebar-role {
+      font-size: 11px;
+      color: var(--pink);
+      text-align: center;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      margin-top: -0.7rem;
+    }
+
+    .sidebar-divider {
+      width: 100%;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .sidebar-label {
+      font-size: 10px;
+      color: var(--text-muted);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      align-self: flex-start;
+    }
+
+    /* Sidebar nav links (About / Education / Skills) */
+    .sidebar-nav {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    /* Remove underline from all links - project requirement */
+    .sidebar-nav a, .sidebar-links a, nav a, .social-icons a, .fragment-link {
+      text-decoration: none;
+    }
+
+    .sidebar-nav a {
+      font-size: 13px;
+      color: var(--text-sec);
+      padding: 0.35rem 0.7rem;
+      border-radius: 6px;
+      transition: background 0.2s, color 0.2s;
+    }
+    .sidebar-nav a:hover {
+      background: var(--pink-pale);
+      color: var(--pink-dark);
+    }
+
+    .sidebar-links {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .sidebar-links a {
+      font-size: 12px;
+      color: var(--text-sec);
+      display: flex;
+      align-items: flex-start;
+      gap: 0.45rem;
+      transition: color 0.2s;
+      word-break: break-all;
+    }
+    .sidebar-links a i { margin-top: 3px; flex-shrink: 0; color: var(--pink-light); }
+    .sidebar-links a:hover { color: var(--pink-dark); }
+
+    /* Social icons hover effect - project requirement */
+    .social-icons { display: flex; gap: 0.6rem; }
+
+    .social-icons a {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--pink-pale);
+      border: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--pink);
+      font-size: 14px;
+      /* CSS transition - project requirement */
+      transition: all 0.28s ease;
+    }
+    .social-icons a:hover {
+      background: var(--pink);
+      color: white;
+      transform: translateY(-3px);
+      box-shadow: 0 5px 14px rgba(232,115,154,0.35);
+    }
+
+    /* ══ STICKY HEADER - project requirement ══ */
+    header {
+      grid-area: header;
+      position: sticky;
+      top: 0;
+      z-index: 200;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1.5px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 0 2.5rem;
+    }
+
+    nav { display: flex; gap: 0.35rem; }
+
+    nav a {
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-sec);
+      padding: 0.4rem 0.9rem;
+      border-radius: 20px;
+      border: 1.5px solid transparent;
+      /* CSS transition on nav - project requirement */
+      transition: all 0.22s;
+    }
+
+    /* Hover on nav links - project requirement */
+    nav a:hover, nav a.active {
+      color: var(--pink-dark);
+      background: var(--pink-pale);
+      border-color: var(--pink-light);
+    }
+
+    /* ══ MAIN CONTENT ══ */
+    main {
+      grid-area: main;
+      padding: 3rem 3.5rem;
+    }
+
+    /* Fragment link - DIFFERENT style from other links - project requirement */
+    .fragment-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--pink);
+      font-size: 12px;
+      letter-spacing: 0.07em;
+      text-transform: uppercase;
+      font-weight: 500;
+      background: var(--pink-pale);
+      border: 1.5px solid var(--pink-light);
+      padding: 0.4rem 1rem;
+      border-radius: 20px;
+      margin-bottom: 3rem;         /* extra space so scroll difference is visible */
+      transition: background 0.2s, transform 0.2s;
+    }
+    .fragment-link:hover {
+      background: var(--pink-light);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* Section titles */
+    .section-title {
+      font-family: var(--font-display);
+      font-size: 1.8rem;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 0.3rem;
+    }
+
+    .section-bar {
+      width: 40px;
+      height: 2.5px;
+      background: var(--pink);
+      border-radius: 2px;
+      margin-bottom: 1.6rem;
+    }
+
+    /* ── Sections with big spacing so scroll is obvious ── */
+    section {
+      margin-bottom: 6rem;      /* lots of space between sections */
+      scroll-margin-top: 80px;
+    }
+
+    /* ── About Me - pseudo-elements - project requirement ── */
+    .about-text {
+      color: var(--text-sec);
+      font-size: 15px;
+      line-height: 2;
+      max-width: 640px;
+      position: relative;
+      padding-left: 1.3rem;
+    }
+
+    /* ::before - pink left accent - project requirement */
+    .about-text::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 6px; bottom: 6px;
+      width: 3px;
+      background: linear-gradient(180deg, var(--pink), var(--pink-light));
+      border-radius: 2px;
+    }
+
+    /* ::first-letter drop cap - project requirement */
+    .about-text::first-letter {
+      font-family: var(--font-display);
+      font-size: 3.2rem;
+      font-weight: 600;
+      color: var(--pink);
+      float: left;
+      line-height: 0.82;
+      margin-right: 0.18rem;
+      margin-top: 0.1rem;
+    }
+
+    /* ── Education card ── */
+    .edu-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 1.3rem 1.8rem;
+      display: flex;
+      gap: 1.2rem;
+      align-items: flex-start;
+      max-width: 480px;
+      /* CSS transition - project requirement */
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .edu-card:hover {
+      border-color: var(--pink-light);
+      box-shadow: 0 4px 18px rgba(232,115,154,0.15);
+    }
+    .edu-icon { font-size: 1.8rem; }
+    .edu-degree { font-size: 15px; font-weight: 500; color: var(--text-main); }
+    .edu-uni { font-size: 12.5px; color: var(--pink); margin-top: 0.2rem; }
+
+    /* ── Skills tags ── */
+    .skills-grid { display: flex; flex-wrap: wrap; gap: 0.55rem; }
+
+    .skill-tag {
+      background: var(--pink-pale);
+      border: 1.5px solid var(--pink-light);
+      color: var(--pink-dark);
+      padding: 0.35rem 1rem;
+      border-radius: 20px;
+      font-size: 13px;
+      transition: all 0.22s;
+      cursor: default;
+    }
+    .skill-tag:hover {
+      background: var(--pink-light);
+      color: white;
+      transform: translateY(-2px);
+    }
+
+    /* ══ FOOTER - always at bottom - project requirement ══ */
+    footer {
+      grid-area: footer;
+      background: var(--bg-sidebar);
+      border-top: 1.5px solid var(--border);
+      padding: 1rem 3rem;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* ══ RESPONSIVE - project requirement ══ */
+    @media (max-width: 768px) {
+      .page-wrapper {
+        grid-template-columns: 1fr;
+        grid-template-areas: "header" "sidebar" "main" "footer";
+      }
+      .sidebar { position: static; height: auto; flex-direction: row; flex-wrap: wrap; justify-content: center; }
+      main { padding: 1.8rem 1.2rem; }
+    }
+
+/* ============================================
+   Table Styles - schedule.html
+   ============================================ */
+.table-wrap{overflow-x:auto;border-radius:10px;border:1.5px solid var(--border);margin-bottom:2.5rem;}
+table{width:100%;border-collapse:collapse;font-size:14px;}
+thead th{
+  background:var(--pink-pale);color:var(--pink-dark);
+  padding:.85rem 1.1rem;text-align:left;font-weight:600;
+  font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;
+  border-bottom:2px solid var(--pink-light);
+  border-right:1.5px solid var(--pink-light);
+}
+thead th:last-child{border-right:none;}
+tbody td{
+  padding:.85rem 1.1rem;color:var(--text-sec);
+  border-bottom:1px solid var(--border);
+  border-right:1px solid var(--border);
+}
+tbody td:last-child{border-right:none;}
+
+/* Odd rows different background - project requirement */
+tbody tr:nth-child(odd){background:#fffafc;}
+tbody tr:nth-child(even){background:var(--bg);}
+tbody tr{transition:background .2s,color .2s;}
+
+/* Different hover for odd vs even - project requirement */
+tbody tr:nth-child(odd):hover{background:var(--pink-pale);color:var(--text-main);}
+tbody tr:nth-child(even):hover{background:#fff0f5;color:var(--text-main);}
+
+.course-code{color:var(--pink-dark);font-weight:600;}
+.course-name{font-size:11.5px;color:var(--text-muted);}
+.section-sub{font-size:12px;color:var(--pink);letter-spacing:.07em;text-transform:uppercase;margin-bottom:1.6rem;}
+section{margin-bottom:3rem;}
+
+/* ============================================
+   Contact Form Styles - contact.html
+   ============================================ */
+.contact-form{
+  max-width:580px;background:var(--bg-card);
+  border:1.5px solid var(--border);border-radius:14px;padding:2.2rem;
+}
+.form-group{margin-bottom:1.3rem;}
+.form-group label{
+  display:block;font-size:11.5px;color:var(--text-muted);
+  letter-spacing:.09em;text-transform:uppercase;margin-bottom:.45rem;
+}
+.form-group input,
+.form-group textarea{
+  width:100%;background:#fff;
+  border:1.5px solid var(--border);border-radius:8px;
+  padding:.7rem .95rem;color:var(--text-main);
+  font-family:var(--font-body);font-size:14px;outline:none;
+  transition:border-color .25s,box-shadow .25s;
+}
+.form-group input:focus,
+.form-group textarea:focus{
+  border-color:var(--pink);
+  box-shadow:0 0 0 3px rgba(232,115,154,.12);
+}
+.form-group textarea{resize:vertical;min-height:200px;}
+.radio-group{display:flex;gap:1.5rem;margin-top:.3rem;}
+.radio-group label{
+  display:flex;align-items:center;gap:.5rem;
+  font-size:14px;color:var(--text-sec);
+  text-transform:none;letter-spacing:0;cursor:pointer;
+}
+.radio-group input[type="radio"]{width:auto;accent-color:var(--pink);}
+
+/* Submit button with CSS transition - project requirement */
+.submit-btn{
+  background:var(--pink);color:white;border:none;
+  padding:.8rem 2.2rem;border-radius:8px;
+  font-family:var(--font-body);font-size:13.5px;font-weight:500;
+  letter-spacing:.07em;text-transform:uppercase;cursor:pointer;
+  transition:background .3s ease,transform .2s,box-shadow .3s;
+}
+.submit-btn:hover{background:var(--pink-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(232,115,154,.35);}
+.submit-btn:active{transform:translateY(0);}

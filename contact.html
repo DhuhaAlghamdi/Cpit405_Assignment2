@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<!--
+  contact.html - Contact Page
+  Dhuha Alghamdi Personal Website
+  CPIT405 - Internet Applications
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhuha Alghamdi — Contact</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Left sidebar - project requirement -->
+  <aside class="sidebar">
+    <img src="image/profile.png" alt="Dhuha Alghamdi" class="profile-pic">
+    <div class="sidebar-name">Dhuha Alghamdi</div>
+    <div class="sidebar-role">IT Student · KAU</div>
+    <div class="sidebar-divider"></div>
+    <span class="sidebar-label">Contact</span>
+    <div class="sidebar-links">
+      <a href="mailto:Dalghamdi0129@stu.kau.edu.sa"><i class="fa-solid fa-envelope"></i>Dalghamdi0129@stu.kau.edu.sa</a>
+      <a href="tel:+966554098343"><i class="fa-solid fa-phone"></i>+966 55 409 8343</a>
+    </div>
+    <div class="sidebar-divider"></div>
+    <div class="social-icons">
+      <a href="https://x.com/gglop9?s=21&t=EAgGsXq8_sWAfRVWY7o1SA" target="_blank" rel="noopener noreferrer" title="X"><i class="fa-brands fa-x-twitter"></i></a>
+      <a href="https://www.linkedin.com/in/dhuha-alghamdi" target="_blank" rel="noopener noreferrer" title="LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+    </div>
+  </aside>
+
+  <!-- Sticky header - project requirement -->
+  <header>
+    <nav>
+      <a href="index.html">CV</a>
+      <a href="schedule.html">Class Schedule</a>
+      <a href="myworks.html">My Works</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <h2 class="section-title">Contact</h2>
+    <p class="section-sub">Get in touch</p>
+    <div class="section-bar"></div>
+
+    <!--
+      Form sends to webhook.site - project requirement
+    -->
+    <form class="contact-form"
+          action="https://webhook.site/627b99e5-9696-41ae-ba14-52b3d562699e"
+          method="POST">
+
+      <!-- Name - required - HTML5 validation - project requirement -->
+      <div class="form-group">
+        <label for="name">Name <span style="color:var(--pink)">*</span></label>
+        <input type="text" id="name" name="name" placeholder="Your full name" required>
+      </div>
+
+      <!-- Email - optional - type="email" HTML5 validation - project requirement -->
+      <div class="form-group">
+        <label for="email">Email <span style="color:var(--text-muted);font-size:11px;">(optional)</span></label>
+        <input type="email" id="email" name="email" placeholder="your@email.com">
+      </div>
+
+      <!-- Message - textarea rows=10 - project requirement -->
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="10" placeholder="Write your message here..."></textarea>
+      </div>
+
+      <!-- Message Type - radio buttons - project requirement -->
+      <div class="form-group">
+        <label>Message Type</label>
+        <div class="radio-group">
+          <label><input type="radio" name="message_type" value="inquiry" checked> Inquiry</label>
+          <label><input type="radio" name="message_type" value="complaint"> Complaint</label>
+        </div>
+      </div>
+
+      <!-- Submit button - project requirement -->
+      <button type="submit" class="submit-btn">
+        <i class="fa-solid fa-paper-plane" style="margin-right:.5rem;"></i>
+        Send Message
+      </button>
+
+    </form>
+
+  </main>
+
+  <!-- Footer - project requirement -->
+  <footer>
+    © 2026 Dhuha Alghamdi &nbsp;·&nbsp; CPIT405 Internet Applications &nbsp;·&nbsp; Assignment Phase1 &nbsp;·&nbsp; King Abdulaziz University
+  </footer>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<!--
+  index.html - Home Page 
+  Dhuha Alghamdi Personal Website
+  CPIT405 - Internet Applications
+-->
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dhuha Alghamdi — CV</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- Left sidebar - profile image on left nav bar - project requirement -->
+  <aside class="sidebar">
+
+    <!-- Profile image - rounded (border-radius 50%) - bonus requirement -->
+    <img src="image/profile.png" alt="Dhuha Alghamdi" class="profile-pic">
+
+    <div class="sidebar-name">Dhuha Alghamdi</div>
+    <div class="sidebar-role">IT Student · KAU</div>
+
+    <div class="sidebar-divider"></div>
+
+    <span class="sidebar-label">Navigate</span>
+    <!-- Sidebar section links -->
+    <nav class="sidebar-nav">
+      <a href="#about">About Me</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+    </nav>
+
+    <div class="sidebar-divider"></div>
+
+    <span class="sidebar-label">Contact</span>
+    <div class="sidebar-links">
+      <!-- mailto: URI scheme - project requirement -->
+      <a href="mailto:Dalghamdi0129@stu.kau.edu.sa">
+        <i class="fa-solid fa-envelope"></i>Dalghamdi0129@stu.kau.edu.sa
+      </a>
+      <!-- tel: URI scheme - project requirement -->
+      <a href="tel:+966554098343">
+        <i class="fa-solid fa-phone"></i>+966 55 409 8343
+      </a>
+    </div>
+
+    <div class="sidebar-divider"></div>
+
+    <!-- Social media icons - new window - hover effects - project requirements -->
+    <div class="social-icons">
+      <a href="https://x.com/gglop9?s=21&t=EAgGsXq8_sWAfRVWY7o1SA"
+         target="_blank" rel="noopener noreferrer" title="X (Twitter)">
+        <i class="fa-brands fa-x-twitter"></i>
+      </a>
+      <a href="https://www.linkedin.com/in/dhuha-alghamdi"
+         target="_blank" rel="noopener noreferrer" title="LinkedIn">
+        <i class="fa-brands fa-linkedin-in"></i>
+      </a>
+    </div>
+
+  </aside>
+
+  <!-- Sticky header - project requirement -->
+  <header>
+    <nav>
+      <a href="index.html" class="active">CV</a>
+      <a href="schedule.html">Class Schedule</a>
+      <a href="myworks.html">My Works</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- Fragment link - jumps to #skills - DIFFERENT style - project requirement -->
+    <a href="#skills" class="fragment-link">
+      <i class="fa-solid fa-arrow-down"></i>
+      Jump to Skills
+    </a>
+
+    <!-- ── About Me: 6rem margin-bottom makes scroll jump visible ── -->
+    <section id="about">
+      <h2 class="section-title">About Me</h2>
+      <div class="section-bar"></div>
+      <!-- ::first-letter + ::before applied via CSS - project requirement -->
+      <p class="about-text">
+        I am Dhuha Ali, an Information Technology student at King Abdulaziz University.
+        I am passionate about web development, programming, and creating useful digital solutions.
+        I enjoy learning new technologies and applying them in academic projects to improve my skills.
+      </p>
+    </section>
+
+    <!-- ── Education ── -->
+    <section id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="section-bar"></div>
+      <div class="edu-card">
+        <div class="edu-icon">🎓</div>
+        <div>
+          <div class="edu-degree">Bachelor of Information Technology</div>
+          <div class="edu-uni">King Abdulaziz University — Jeddah, Saudi Arabia</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ── Skills - target of fragment link ── -->
+    <section id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="section-bar"></div>
+      <div class="skills-grid">
+        <span class="skill-tag">HTML</span>
+        <span class="skill-tag">CSS</span>
+        <span class="skill-tag">Java</span>
+        <span class="skill-tag">Python</span>
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">Problem Solving</span>
+        <span class="skill-tag">Teamwork</span>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer - always at bottom - project requirement -->
+  <footer>
+    © 2026 Dhuha Alghamdi &nbsp;·&nbsp; CPIT405 Internet Applications &nbsp;·&nbsp; King Abdulaziz University
+  </footer>
+
+</div>
+</body>
+</html>
